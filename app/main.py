@@ -1,8 +1,9 @@
 from fastapi import FastAPI
-from routes.products import router as products_router
+
+from app.routers.products import router as db_check
 
 app = FastAPI()
-app.include_router(products_router)
+app.include_router( db_check)
 
 @app.get("/")
 async def root():
